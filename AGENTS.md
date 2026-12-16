@@ -20,6 +20,9 @@
    git add → commit → push（またはPR作成）まで行う。
 3. push後は GitHub Actions が緑（成功）になったことを確認する。
    反映確認はブラウザで Ctrl+Shift+R（スーパーリロード）。
+4. ローカルフォルダで作業する場合は、編集を始める前に必ず
+   git pull origin main で最新を取り込む。これを怠ると、クラウドのAIが
+   入れた新しい変更を、古い内容で上書きしてしまう事故が起きる。
 
 ## 作業前後に必ずバックアップ
 変更前に復元ポイントのタグを作成して push する：
@@ -63,9 +66,10 @@
 - assets/images/ … 画像
 
 ## 作業の進め方（推奨）
-1. backup-pre タグを作成・push
-2. 変更を実装（上のルールを守る）
-3. 変更したJS/CSSがあれば参照側の ?v= を更新
-4. git add → commit（内容を明記）→ push（またはPR）
-5. GitHub Actions が緑 → Ctrl+Shift+R で確認
-6. backup-post タグを作成・push
+1. ローカルで作業する場合は git pull origin main で最新を取得する
+2. backup-pre タグを作成・push
+3. 変更を実装（上のルールを守る）
+4. 変更したJS/CSSがあれば参照側の ?v= を更新
+5. git add → commit（内容を明記）→ push（またはPR）
+6. GitHub Actions が緑 → Ctrl+Shift+R で確認
+7. backup-post タグを作成・push
